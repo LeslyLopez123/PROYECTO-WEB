@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Iniciar sesión — Colibrí Code</title>
+
+  <!-- Reusa tu estilos globales con la paleta -->
+  <link rel="stylesheet" href="css/login.css">
+  <!-- Estilos específicos del login -->
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <main class="login-page">
+
+    <!-- Columna izquierda (hero) -->
+    <aside class="login-hero">
+      <div class="login-hero__inner">
+        <img src="assets/img/logo-remove.png" alt="Colibrí Code" class="login-hero__logo" />
+        <a class="brand" href="index.html">
+          <span class="brand__text">colibrí <span class="brand__accent">code</span></span>
+        </a>
+        <h2 class="login-hero__title">Bienvenido al panel</h2>
+        <p class="login-hero__sub">Accede con tu usuario y contraseña para administrar proyectos, contenidos y más.</p>
+      </div>
+    </aside>
+
+    <!-- Columna derecha (formulario) -->
+    <section class="login-panel">
+      <form id="loginForm" class="login-card" novalidate>
+        <h1>Iniciar sesión</h1>
+
+        <div class="form-row">
+          <label for="username" class="label">Usuario</label>
+          <input id="username" name="username" class="input" type="text" placeholder="tu.usuario" autocomplete="username" required />
+          <p id="userErr" class="error">Ingresa tu usuario.</p>
+        </div>
+
+        <div class="form-row">
+          <label for="password" class="label">Contraseña</label>
+          <div class="input-group">
+            <input id="password" name="password" class="input" type="password" placeholder="●●●●●●●●" autocomplete="current-password" required />
+            <button type="button" class="toggle-pass" aria-label="Mostrar u ocultar contraseña" title="Mostrar/ocultar" id="togglePassBtn">
+              <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </button>
+          </div>
+          <p id="passErr" class="error">Ingresa tu contraseña.</p>
+        </div>
+
+        <button id="submitBtn" class="btn-login" type="submit" disabled>Entrar</button>
+
+        <div class="form-footer">
+          <a class="link" href="index.html">← Volver al inicio</a>
+          <a class="link" href="#" onclick="alert('Función pendiente');return false;">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <p class="small-note">Al continuar aceptas nuestras políticas de uso.</p>
+      </form>
+    </section>
+
+  </main>
+
+  <script>
+    // ===== Interacción mínima del login (vanilla JS) =====
+    const f = document.getElementById('loginForm');
+    const user = document.getElementById('username');
+    const pass = document.getElementById('password');
+    const btn  = document.getElementById('submitBtn');
+    const uErr = document.getElementById('userErr');
+    const pErr = document.getElementById('passErr');
+    const toggle = document.getElementById('togglePassBtn');
+    const eye = document.getElementById('eyeIcon');
+
+    function validate(){
+      const ok = user.value.trim().length > 0 && pass.value.trim().length > 0;
+      btn.disabled = !ok;
+      uErr.classList.toggle('show', user.value.trim().length === 0 && document.activeElement !== user);
+      pErr.classList.toggle('show', pass.value.trim().length === 0 && document.activeElement !== pass);
+    }
+
+    user.addEventListener('input', validate);
+    pass.addEventListener('input', validate);
+    user.addEventListener('blur', validate);
+    pass.addEventListener('blur', validate);
+    validate();
+
+    toggle.addEventListener('click', () => {
+      const show = pass.type === 'password';
+      pass.type = show ? 'text' : 'password';
+      eye.innerHTML = show
+        ? '<path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="currentColor" />'
+        : '<path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z" stroke="currentColor" stroke-width="1.6"/>';
+    });
+
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if(!btn.disabled){
+        btn.textContent = 'Ingresando...';
+        btn.disabled = true;
+        // Aquí iría tu fetch() real al backend
+        setTimeout(() => { window.location.href = 'admin.html'; }, 700);
+      }
+    });
+  </script>
+</body>
+</html>

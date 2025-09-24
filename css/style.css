@@ -1,0 +1,211 @@
+/* ===== Paleta ===== */
+:root{
+    --turquesa:#3b89ac;
+    --fucsia:#22646e;
+    --lila:#003851;
+    --guayacan:#bfd2d9;
+    --menta:#bfd2d9;
+    --ink:#002535;
+    --bg:#eef3f6;
+    --white:#ffffff;
+    --text:#002535;
+    --shadow: 0 10px 30px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  }
+  
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+    color:var(--text);
+    background:var(--bg);
+  }
+  
+  /* ===== Utilidades ===== */
+  .container{max-width:1120px;margin:0 auto;padding:0 1rem}
+  .section{padding:2.5rem 0}
+  .section--menta{background:var(--menta)}
+  .section--light{background:#f9fafb}
+  .center{text-align:center}
+  .hide{display:none}
+  .hide-sm{display:none}
+  @media (min-width:640px){ .hide-sm{display:inline-flex} }
+  .h2{font-size:1.75rem; font-weight:800}
+  .h3{font-size:1.25rem; font-weight:700}
+  .lead{margin-top:1rem;font-size:1.125rem;line-height:1.8}
+  .muted{opacity:.8}
+  
+  /* ===== Header ===== */
+  .header{
+    position:sticky;top:0;z-index:40;
+    background:var(--lila); color:#fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  }
+  .header__inner{
+    height:64px; display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+  }
+  .brand{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#fff}
+  .brand__text{font-weight:600;letter-spacing:.2px;text-transform:lowercase}
+  .brand__accent{color:var(--turquesa); font-weight:800}
+  .nav{display:none;gap:1.25rem;font-size:.9rem}
+  .nav a{color:#fff;opacity:.8;text-decoration:none}
+  .nav a:hover{opacity:1}
+  @media (min-width:768px){ .nav{display:flex} }
+  .header__cta{display:flex;gap:.5rem;align-items:center}
+  
+  /* ===== Botones ===== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    border-radius:12px;padding:.6rem 1rem;font-size:.9rem;font-weight:700;
+    text-decoration:none;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease, opacity .2s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn--ghost{
+    color:#fff; border:1px solid rgba(255,255,255,.25); background:transparent;
+  }
+  .btn--grad{
+    color:#fff; background:linear-gradient(90deg, var(--turquesa), var(--lila));
+    box-shadow: var(--shadow);
+  }
+  .btn--light{
+    background:#fff; color:var(--lila); font-weight:800;
+  }
+  .btn--outline{
+    border:1px solid var(--lila); color:var(--lila); background:#fff;
+  }
+  .btn--chip{
+    border-radius:14px; padding:.5rem .9rem; font-size:.85rem; font-weight:700;
+  }
+  .btn--guayacan{ background:var(--guayacan); color:var(--ink); }
+  
+  /* ===== Hero ===== */
+  .hero-card{
+    background:var(--ink); border-radius:18px; padding:1rem;
+    box-shadow:var(--shadow);
+  }
+  .hero-banner{
+    position:relative; border-radius:14px; overflow:hidden;
+    height: clamp(14rem, 22vw, 18rem);
+    display:flex; align-items:center; padding:0 2rem;
+    color:#fff;
+    /* background set via JS to include base64 logo + overlay */
+  }
+  .hero-text h1{
+    margin:0; font-weight:800; letter-spacing:2px; font-size:clamp(1.75rem, 3.5vw, 2.25rem);
+  }
+  .hero-text p{
+    margin:.5rem 0 0; font-size:.8rem; letter-spacing:.18em; opacity:.9; text-transform:uppercase;
+  }
+  .hero-text .btn{ margin-top:1rem }
+  .hero-dots{ display:flex; justify-content:center; gap:.4rem; padding:1rem 0 .25rem }
+  .dot{ width:.55rem; height:.55rem; border-radius:999px; display:inline-block }
+  .dot--active{ background:var(--turquesa) }
+  .dot--muted{ background:rgba(255,255,255,.25) }
+  
+  /* ===== Descripción ===== */
+  .grid-2{display:grid; gap:2rem; align-items:center}
+  @media (min-width:1024px){ .grid-2{ grid-template-columns:1fr 1fr } }
+  .card{
+    background:#fff; border-radius:16px; padding:1.25rem; border:1px solid rgba(0,0,0,.05);
+  }
+  .card--soft{ box-shadow: 0 10px 25px rgba(0,0,0,.06) }
+  .bullets{ list-style:none; padding:0; margin:1rem 0 0 }
+  .bullets li{ display:flex; gap:.5rem; align-items:flex-start; margin:.5rem 0; font-size:.95rem }
+  .bullet{ display:inline-block; width:.5rem; height:.5rem; border-radius:999px; margin-top:.35rem }
+  .bullet--turquesa{ background:var(--turquesa) }
+  .bullet--lila{ background:var(--lila) }
+  .bullet--fucsia{ background:var(--fucsia) }
+  
+  .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; margin-top:1rem }
+  .stat{ background:#fff; border:1px solid rgba(0,0,0,.05); border-radius:16px; padding:1rem; box-shadow:0 3px 10px rgba(0,0,0,.04) }
+  .stat__value{ font-size:1.5rem; font-weight:800 }
+  .stat__label{ font-size:.75rem; opacity:.7 }
+  
+  /* ===== Carrusel ===== */
+  .carousel{ margin-top:1.25rem }
+  .carousel__track{
+    display:flex; gap:1rem; overflow-x:auto; overflow-y:hidden;
+    padding: .5rem .75rem;
+    scroll-behavior:auto; /* control manual */
+  }
+  .svc-no-scroll{ scrollbar-width:none; -ms-overflow-style:none }
+  .svc-no-scroll::-webkit-scrollbar{ display:none }
+  
+  .service-chip{
+    width:14rem; flex:0 0 auto; text-align:center; border-radius:12px; overflow:hidden;
+    background:#fff; border:1px solid rgba(0,0,0,.05);
+    box-shadow:0 8px 18px rgba(0,0,0,.06); transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .service-chip:hover{ transform:translateY(-2px); box-shadow:0 12px 22px rgba(0,0,0,.08) }
+  .service-chip__img{
+    background:var(--guayacan); display:flex; align-items:center; justify-content:center; height:14rem;
+  }
+  .service-chip__img img{ width:96px; height:96px; object-fit:cover; opacity:.95 }
+  .service-chip__body{ padding:.5rem .75rem .9rem }
+  .service-chip__title{
+    font-weight:800; font-size:.95rem;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  
+  /* ===== Detalle de servicio ===== */
+  .detail{ display:grid; gap:1rem; margin-top:1rem }
+  @media (min-width:768px){ .detail{ grid-template-columns:1fr 1fr } }
+  .detail__media{ border:1px solid rgba(0,0,0,.05); border-radius:16px; overflow:hidden; background:var(--guayacan); display:flex; align-items:center; justify-content:center }
+  .detail__logo{ padding:1.5rem }
+  .detail__logo img{ height:160px; width:auto }
+  .detail__price{ margin-top:.4rem; font-size:1.2rem; font-weight:700; color:var(--lila) }
+  .detail__stock{ margin-top:.35rem; font-size:.95rem }
+  .detail__actions{ margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap }
+  .badge{ display:inline-block; margin-top:.4rem; padding:.25rem .5rem; border-radius:999px; font-size:.7rem; font-weight:800 }
+  .badge--promo{ background:var(--fucsia); color:#fff }
+  
+  /* ===== Footer ===== */
+  .footer{
+    background:var(--ink); color:#fff; padding-top:2rem; padding-bottom:1.25rem; margin-top:2rem;
+  }
+  .footer__grid{ display:grid; gap:1.25rem }
+  @media (min-width:768px){ .footer__grid{ grid-template-columns:repeat(4,1fr) } }
+  .footer__title{ font-weight:700; margin-bottom:.5rem }
+  .footer__list{ list-style:none; padding:0; margin:0 }
+  .footer__list li{ margin:.35rem 0; opacity:.9 }
+  .footer__list a{ color:#fff; text-decoration:none }
+  .footer__list a:hover{ text-decoration:underline }
+  .brand--footer{ display:flex; align-items:center; gap:.5rem }
+  .logo{ height:32px; width:auto }
+  .brand__text--footer{ font-weight:700 }
+  .socials{ display:flex; gap:.5rem; margin-top:.5rem }
+  .social-dot{
+    width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+    font-size:.75rem;font-weight:800; box-shadow:var(--shadow); color:#fff;
+  }
+  .social-dot--fucsia{ background:var(--fucsia) }
+  .social-dot--turquesa{ background:var(--turquesa) }
+  .social-dot--lila{ background:var(--lila) }
+  .footer__copy{
+    margin-top:1.25rem; padding-top:.9rem; border-top:1px solid rgba(255,255,255,.1);
+    text-align:center; font-size:.75rem; opacity:.7;
+  }
+  /* --- Hero fondo blanco y tipografía oscura --- */
+.hero-card{ background:#ffffff; }        /* antes estaba oscuro */
+.hero-banner{ background:#ffffff; }      /* blanco puro detrás del logo */
+
+.hero-text h1,
+.hero-text p{
+  color:#111827; /* negro/gris muy oscuro */
+}
+
+/* Botón "DESCUBRE MÁS" con texto negro sobre fondo blanco */
+.btn--light{
+  background:#ffffff;
+  color:#111827;               /* texto negro */
+  border:1px solid rgba(0,0,0,.12);
+}
+
+/* --- OPCIONAL: si quieres el texto en azul de marca --- */
+/* añade la clase .hero--blue a la caja .hero-card en el HTML */
+.hero--blue .hero-text h1,
+.hero--blue .hero-text p,
+.hero--blue .btn--light{
+  color: var(--lila); /* tu azul: #003851 */
+}
+
+  

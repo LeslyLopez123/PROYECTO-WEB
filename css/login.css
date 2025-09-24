@@ -1,0 +1,263 @@
+/* =========================================================
+   LOGIN — Colibrí Code
+   Paleta: --ink #002535, --lila #003851, --fucsia #22646e,
+           --guayacan #bfd2d9, --menta #bfd2d9, --turquesa #3b89ac
+   ========================================================= */
+
+/* Si ya tienes estas variables en styles.css, puedes dejar este bloque igual
+   (son los mismos valores). Mantenerlo aquí hace al login.css auto-contenido. */
+   :root{
+    --turquesa:#3b89ac;
+    --fucsia:#22646e;
+    --lila:#003851;
+    --guayacan:#bfd2d9;
+    --menta:#bfd2d9;
+    --ink:#002535;
+  }
+  
+  /* ===== Layout general ===== */
+  .login-page{
+    min-height:100dvh;
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    background:#eef3f6; /* mismo fondo del sitio */
+  }
+  @media (max-width: 960px){
+    .login-page{ grid-template-columns:1fr; }
+  }
+  
+  /* ===== Columna izquierda (hero) ===== */
+  .login-hero{
+    position:relative; overflow:hidden;
+    /* Degradé turquesa→lila→ink + halo guayacán */
+    background:
+      radial-gradient(1200px 600px at -10% 20%, rgba(191,210,217,.25), transparent 60%),
+      linear-gradient(135deg, var(--turquesa) 0%, var(--lila) 55%, var(--ink) 100%);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    padding:2.5rem;
+  }
+  .login-hero__inner{ max-width:520px; text-align:center; background:transparent; box-shadow:none; color:#fff; text-shadow:0 1px 0 rgba(0,0,0,.08) }
+  
+  /* Marca dentro del hero */
+  .login-hero .brand{ display:inline-flex; justify-content:center; text-decoration:none; color:#fff; margin-bottom:1rem; font-weight:600; letter-spacing:.2px; text-transform:lowercase }
+  .login-hero .brand__accent{ color:var(--turquesa) }
+  .login-hero__logo{
+    height:120px; width:auto; margin:0 auto .75rem; display:block;
+    background:#fff;
+    padding:12px; border-radius:14px;
+    border:3px solid var(--guayacan);
+    box-shadow:0 18px 40px rgba(0,0,0,.18);
+  }
+  .login-hero__title{ font-size:1.75rem; font-weight:800; margin:.25rem 0; color:#fff; letter-spacing:.2px }
+  .login-hero__sub{ margin:0; color:rgba(255,255,255,.88) }
+  
+  @media (max-width: 960px){
+    .login-hero{ padding:2rem 1.25rem }
+    .login-hero__logo{ height:100px }
+  }
+  
+  /* ===== Columna derecha (panel) ===== */
+  .login-panel{
+    /* Fondo con capas: ink→lila + halo turquesa para energía */
+    background:
+      radial-gradient(900px 500px at 120% -10%, hsl(318, 88%, 41%), transparent 60%),
+      linear-gradient(160deg, var(--ink) 0%, var(--lila) 60%);
+    display:flex; align-items:center; justify-content:center;
+    padding:2.5rem 1.25rem;
+  }
+  
+  /* ===== Tarjeta del formulario ===== */
+  .login-card{
+    position:relative;
+    width:min(92vw, 460px);
+    background:#fff;
+    border:1px solid rgba(0,0,0,.06);
+    border-radius:18px;
+    box-shadow:0 22px 60px rgba(0,0,0,.16);
+    padding:1.25rem 1.25rem 1.5rem;
+  }
+  .login-card::before{
+    content:"";
+    position:absolute; left:0; top:0; width:100%; height:6px;
+    background:linear-gradient(90deg, var(--turquesa), var(--lila));
+    border-top-left-radius:18px; border-top-right-radius:18px;
+  }
+  .login-card h1{ font-size:1.35rem; font-weight:800; margin:.25rem 0 1rem; color:var(--ink) }
+  
+  /* ===== Form ===== */
+  .form-row{ margin-bottom:1rem }
+  .label{ display:block; font-size:.9rem; font-weight:700; margin-bottom:.4rem; color:var(--ink) }
+  
+  .input{
+    width:100%;
+    border:1px solid rgba(0,0,0,.12);
+    border-radius:12px;
+    padding:.75rem .9rem;
+    font-size:1rem;
+    outline:none;
+    background:#fff;
+    transition: box-shadow .15s ease, border-color .15s ease, background-color .15s ease;
+  }
+  .input:hover{ border-color:var(--guayacan) }
+  .input:focus{
+    border-color:var(--turquesa);
+    box-shadow:0 0 0 4px #3b89ac2e;
+    background:#fff;
+  }
+  
+  .input-group{ position:relative }
+  .input-group .toggle-pass{
+    position:absolute; right:.5rem; top:50%; transform:translateY(-50%);
+    border:none; background:transparent; cursor:pointer; padding:.4rem; border-radius:8px;
+    color:var(--lila);
+  }
+  .input-group .toggle-pass:hover{ background:#f2f4f7 }
+  
+  /* Botón submit */
+  .btn-login{
+    width:100%; margin-top:.5rem;
+    border:none; border-radius:12px;
+    padding:.85rem 1rem; font-weight:800; font-size:1rem; cursor:pointer;
+    color:#fff; background:linear-gradient(90deg, var(--turquesa), var(--lila));
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+  }
+  .btn-login:hover{ transform:translateY(-1px); box-shadow:0 14px 34px rgba(0,0,0,.16) }
+  .btn-login:disabled{ opacity:.55; cursor:not-allowed; transform:none; box-shadow:none }
+  .btn-login:focus-visible{ outline:none; box-shadow:0 0 0 4px rgba(59,137,172,.25) }
+  
+  /* Footer del form */
+  .form-footer{
+    margin-top:.9rem; display:flex; justify-content:space-between; align-items:center; gap:.75rem; flex-wrap:wrap;
+    font-size:.9rem;
+  }
+  .link{ color:var(--turquesa); text-decoration:none; font-weight:700 }
+  .link:hover{ color:var(--lila); text-decoration:underline }
+  
+  /* Mensajes de error */
+  .error{ display:none; margin:.25rem 0 0; color:#b91c1c; font-size:.85rem; font-weight:700 }
+  .error.show{ display:block }
+  
+  /* Nota pequeña */
+  .small-note{ margin-top:.85rem; font-size:.8rem; opacity:.7 }
+
+  /* =========================
+   Pulido visual del login
+   (pegar al final de login.css)
+   ========================= */
+
+/* Tarjeta: bordes y barra superior perfecta */
+.login-card{
+    padding: 24px 24px 28px;
+    border-radius: 16px;
+    overflow: hidden;                 /* evita líneas “pelos” en las esquinas */
+    box-shadow: 0 18px 48px rgba(0,0,0,.16);
+  }
+  .login-card::before{
+    height: 5px;                      /* más delgada y nítida */
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+  }
+  .login-card h1{
+    margin: 2px 0 18px;               /* compás más limpio con inputs */
+  }
+  
+  /* Ritmo vertical del formulario */
+  .form-row{ margin-bottom: 14px; }
+  .label{ margin-bottom: 6px; }
+  
+  /* Inputs: altura fija, radios parejos y placeholder más suave */
+  .input{
+    height: 44px;
+    border-radius: 12px;
+    padding: 0 14px;
+    line-height: 44px;
+  }
+  .input::placeholder{ color: #9aa4af; }
+  
+  /* Ojo dentro del mismo input sin romper el radio */
+  .input-group{ position: relative; }
+  .input-group > .input{ padding-right: 44px; }        /* espacio para el ojo */
+  .input-group .toggle-pass{
+    width: 32px; height: 32px;
+    right: 8px; top: 50%; transform: translateY(-50%);
+    display: grid; place-items: center;
+    border-radius: 8px;
+    color: var(--lila);
+  }
+  .input-group .toggle-pass:hover{ background: #f3f6f8; }
+  
+  /* Estados de foco coherentes con la paleta */
+  .input:hover{ border-color: var(--guayacan); }
+  .input:focus{
+    border-color: var(--turquesa);
+    box-shadow: 0 0 0 4px rgba(59,137,172,.18);
+    background: #fff;
+  }
+  
+  /* Errores: más compactos y legibles */
+  .error{
+    margin-top: 6px;
+    font-weight: 600;
+    font-size: .86rem;
+  }
+  
+  /* Botón: centrado visual y mejor estado disabled */
+  .btn-login{
+    height: 46px;
+    border-radius: 12px;
+    margin-top: 8px;
+    font-size: 1rem;
+    letter-spacing: .2px;
+  }
+  .btn-login:disabled{
+    background: linear-gradient(90deg, #9dbbcc, #7aa1b9);
+    color: #f1f5f9;
+    box-shadow: none;
+    transform: none;
+    opacity: 1;                        /* que no se vea “apagado” en exceso */
+  }
+  .btn-login:focus-visible{
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(59,137,172,.25);
+  }
+  
+  /* Footer de enlaces: balance a los lados y buen contraste */
+  .form-footer{
+    margin-top: 14px;
+    font-size: .95rem;
+  }
+  .link{ color: var(--turquesa); font-weight: 700; }
+  .link:hover{ color: var(--lila); text-decoration: underline; }
+  
+  /* Panel de fondo (derecha): degradé sutil y centrado del contenido */
+  .login-panel{
+    padding: 32px 20px;
+    background:
+      radial-gradient(900px 520px at 110% -10%, rgba(59,137,172,.15), transparent 60%),
+      linear-gradient(160deg, var(--ink) 0%, var(--lila) 60%);
+  }
+  
+  /* Hero (izquierda): escala y ritmo */
+  .login-hero{ padding: 32px; }
+  .login-hero__inner{ max-width: 520px; }
+  .login-hero__logo{
+    height: 120px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 3px solid var(--guayacan);
+    box-shadow: 0 18px 40px rgba(0,0,0,.18);
+    margin-bottom: 10px;
+  }
+  .login-hero__title{ margin: 6px 0 4px; }
+  .login-hero__sub{ margin-top: 4px; }
+  
+  /* Responsive fino */
+  @media (max-width: 960px){
+    .login-hero{ padding: 24px 16px; }
+    .login-panel{ padding: 24px 16px; }
+    .login-card{ width: min(94vw, 520px); }
+  }
+  
+  

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Administrador — Colibrí Code</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/img/logo-remove.png" alt="Colibrí Code" class="sidebar__logo">
+        <span class="sidebar__brandname">colibrí <strong>code</strong></span>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="#servicios" class="nav-item active">
+          <span class="nav-dot"></span><span>Servicios</span>
+        </a>
+        <div class="sidebar__spacer"></div>
+        <a href="login.html" class="nav-item nav-item--danger">
+          <span class="nav-dot"></span><span>Cerrar sesión</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="content">
+        <header class="content__header">
+            <h1 class="h1">Gestión de Servicios</h1>
+            <div class="content__actions">
+              <input id="search" class="input input--search" type="search" placeholder="Buscar servicio...">
+              <button id="btnAddModal" class="btn btn--grad" type="button">Agregar servicio</button>
+            </div>
+          </header>
+
+      <section class="crud">
+        <!-- Lista (nombres) -->
+        <div class="crud__list">
+          <ul id="serviceList" class="list"></ul>
+        </div>
+
+        <!-- Panel derecho -->
+        <div class="crud__right">
+          <!-- Placeholder -->
+          <div id="placeholder" class="placeholder">
+            <div class="ph-title">Selecciona un servicio para ver el detalle</div>
+            <div class="ph-sub">O crea uno nuevo con el botón “Nuevo servicio”.</div>
+          </div>
+
+          <!-- Detalle -->
+          <article id="detailCard" class="card hide">
+            <header class="card__header">
+              <h2 id="dName" class="h2"></h2>
+              <div class="badge" id="dPromo" title="En promoción">PROMO</div>
+            </header>
+            <div class="card__meta">
+              <div class="meta-item"><span class="meta-label">Precio:</span> <span id="dPrice" class="meta-value"></span></div>
+              <div class="meta-item"><span class="meta-label">Tiempo estimado:</span> <span id="dEta" class="meta-value"></span></div>
+              <div class="meta-item"><span class="meta-label">Stock:</span> <span id="dStock" class="meta-value"></span></div>
+            </div>
+            <p id="dDesc" class="card__desc"></p>
+            <div class="card__actions">
+              <button id="btnEdit" class="btn">Editar</button>
+              <button id="btnDelete" class="btn btn--outline">Eliminar</button>
+            </div>
+          </article>
+
+          <!-- Formulario (crear/editar) -->
+          <article id="formCard" class="card hide">
+            <header class="card__header">
+              <h2 id="formTitle" class="h2">Nuevo servicio</h2>
+            </header>
+            <form id="serviceForm" class="form" novalidate>
+              <input type="hidden" id="fId">
+              <div class="form-row">
+                <label for="fName" class="label">Nombre</label>
+                <input id="fName" class="input" required placeholder="Nombre del servicio">
+              </div>
+              <div class="form-row two">
+                <div>
+                  <label for="fPrice" class="label">Precio (COP)</label>
+                  <input id="fPrice" class="input" type="number" min="0" required placeholder="0">
+                </div>
+                <div>
+                  <label for="fEta" class="label">Tiempo estimado</label>
+                  <input id="fEta" class="input" required placeholder="Ej: 3–6 semanas">
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="fDesc" class="label">Descripción</label>
+                <textarea id="fDesc" class="textarea" rows="4" placeholder="Describe el alcance del servicio..."></textarea>
+              </div>
+              <div class="form-row inline">
+                <label class="chk">
+                  <input type="checkbox" id="fPromo"> En promoción
+                </label>
+                <label class="stk">
+                  Stock:
+                  <input id="fStock" class="input input--mini" type="number" min="0" value="0">
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn--grad">Guardar</button>
+                <button type="button" id="btnCancel" class="btn btn--ghost">Cancelar</button>
+              </div>
+            </form>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Modal: Agregar servicio -->
+<div id="serviceModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+  
+    <div class="modal__dialog" role="document">
+      <header class="modal__header">
+        <h3 class="modal__title">Editar servicio</h3>
+        <button type="button" class="modal__close" id="modalClose" aria-label="Cerrar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+  
+      <form id="modalForm" class="modal__body" novalidate>
+        <div class="form-row">
+          <label class="label" for="mImg">Imagen</label>
+          <div class="upload">
+            <input type="file" id="mImg" accept="image/*">
+            <div class="upload__preview">
+              <img id="mPreview" alt="Vista previa">
+              <div class="upload__hint">Sube una imagen (PNG/JPG)</div>
+            </div>
+          </div>
+        </div>
+  
+        <div class="form-row">
+          <label class="label" for="mName">Nombre</label>
+          <input class="input" id="mName" required placeholder="Ej: APIs & Microservicios">
+        </div>
+  
+        <div class="form-row two">
+          <div>
+            <label class="label" for="mPrice">Precio (COP)</label>
+            <input class="input" id="mPrice" type="number" min="0" required placeholder="0">
+          </div>
+          <div>
+            <label class="label" for="mETA">Tiempo estimado</label>
+            <input class="input" id="mETA" required placeholder="Ej: 3–6 semanas">
+          </div>
+        </div>
+  
+        <div class="form-row">
+          <label class="label" for="mDesc">Descripción</label>
+          <textarea id="mDesc" class="textarea" rows="4" placeholder="Describe el servicio..."></textarea>
+        </div>
+  
+        <footer class="modal__footer">
+          <button type="submit" class="btn btn--grad">Guardar</button>
+          <button type="button" class="btn btn--ghost" id="modalCancel">Cancelar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+  <!-- Modal: Agregar servicio -->
+<div id="serviceModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+  
+    <div class="modal__dialog" role="document">
+      <header class="modal__header">
+        <h3 class="modal__title">Agregar servicio</h3>
+        <button type="button" class="modal__close" id="modalClose" aria-label="Cerrar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+  
+      <form id="modalForm" class="modal__body" novalidate>
+        <div class="form-row">
+          <label class="label" for="mImg">Imagen</label>
+          <div class="upload">
+            <input type="file" id="mImg" accept="image/*">
+            <div class="upload__preview">
+              <img id="mPreview" alt="Vista previa">
+              <div class="upload__hint">Sube una imagen (PNG/JPG)</div>
+            </div>
+          </div>
+        </div>
+  
+        <div class="form-row">
+          <label class="label" for="mName">Nombre</label>
+          <input class="input" id="mName" required placeholder="Ej: APIs & Microservicios">
+        </div>
+  
+        <div class="form-row two">
+          <div>
+            <label class="label" for="mPrice">Precio (COP)</label>
+            <input class="input" id="mPrice" type="number" min="0" required placeholder="0">
+          </div>
+          <div>
+            <label class="label" for="mETA">Tiempo estimado</label>
+            <input class="input" id="mETA" required placeholder="Ej: 3–6 semanas">
+          </div>
+        </div>
+  
+        <div class="form-row">
+          <label class="label" for="mDesc">Descripción</label>
+          <textarea id="mDesc" class="textarea" rows="4" placeholder="Describe el servicio..."></textarea>
+        </div>
+  
+        <footer class="modal__footer">
+          <button type="submit" class="btn btn--grad">Guardar</button>
+          <button type="button" class="btn btn--ghost" id="modalCancel">Cancelar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+  
+  
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
